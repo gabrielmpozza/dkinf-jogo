@@ -1,9 +1,13 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <stdbool.h>
+#include <raylib.h>
 
 #define COLUNAS 30
 #define LINHAS 30
+#define TAMANHO_TILE 25
+#define LARGURA_JANELA (TAMANHO_TILE * COLUNAS)
+#define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
 
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
 
@@ -25,6 +29,20 @@ int main()
         }
         printf("\n");
     }
+
+    InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
+    SetTargetFPS(60);
+
+    while (!WindowShouldClose())
+    {
+        BeginDrawing();
+
+        ClearBackground(BLACK);
+
+        EndDrawing();
+    }
+
+    CloseWindow();
 
     return EXIT_SUCCESS;
 }
