@@ -16,10 +16,12 @@ int main(){
     printf("Arquivo aberto\n");
 
     char linha[COLUNA + 3];
+    int contador = 0;
 
-    fgets(linha, COLUNA + 3, file);
-
-    printf("|%s|\n", linha);
+    while(fgets(linha, COLUNA+3, file) != NULL){
+        contador++;
+        printf("%2d|%s", contador, linha);
+    }
     
     fclose(file);
 
