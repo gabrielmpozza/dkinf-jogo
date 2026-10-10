@@ -1,37 +1,20 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 #define COLUNAS 30
 #define LINHAS 30
 
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
+
 int main()
 {
-
-    FILE *file = fopen("mapa1.txt", "r");
-
-    if (file == NULL)
-    {
-        printf("Erro: nao foi possivel abrir mapa1.txt\n");
-
-        return EXIT_FAILURE;
-    }
-
-    printf("Arquivo aberto\n");
-
-    char linha[COLUNAS + 3];
-    int contador = 0;
     char mapa[LINHAS][COLUNAS] = {0};
 
-    while (contador < LINHAS && fgets(linha, COLUNAS + 3, file) != NULL)
+    if (!carregarMapa(mapa, "mapa1.txt"))
     {
-        for (int c = 0; c < COLUNAS; c++)
-        {
-            mapa[contador][c] = linha[c];
-        }
-        contador++;
+        return EXIT_FAILURE;
     }
-
-    fclose(file);
 
     for (int l = 0; l < LINHAS; l++)
     {
@@ -44,4 +27,34 @@ int main()
     }
 
     return EXIT_SUCCESS;
+}
+
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
+{
+    FILE *arquivo = fopen(nome, "r");
+
+    if (arquivo == NULL)
+    {
+        printf("Erro: nao foi possivel abrir o %s\n", nome);
+
+        return false;
+    }
+
+    printf("Arquivo aberto\n");
+
+    char linha[COLUNAS + 3];
+    int contador = 0;
+
+    while (contador < LINHAS && fgets(linha, COLUNAS + 3, arquivo) != NULL)
+    {
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            mapa[contador][c] = linha[c];
+        }
+        contador++;
+    }
+
+    fclose(arquivo);
+
+    return true;
 }
