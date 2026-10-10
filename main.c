@@ -109,10 +109,39 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
     {
         for (int c = 0; c < COLUNAS; c++)
         {
-            if (mapa[l][c] != ' ')
+            Color cor;
+
+            switch (mapa[l][c])
             {
-                DrawRectangle(c * TAMANHO_TILE, l * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, WHITE);
+            case 'Z':
+                cor = RED;
+                break;
+            case 'H':
+                cor = SKYBLUE;
+                break;
+            case 'S':
+                cor = BLUE;
+                break;
+            case 'D':
+                cor = DARKBLUE;
+                break;
+            case 'P':
+                cor = GREEN;
+                break;
+            case 'E':
+                cor = ORANGE;
+                break;
+            case 'F':
+                cor = GOLD;
+                break;
+            case ' ':
+                continue;
+            default:
+                cor = MAGENTA;
+                break;
             }
+
+            DrawRectangle(c * TAMANHO_TILE, l * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, cor);
         }
     }
 }
