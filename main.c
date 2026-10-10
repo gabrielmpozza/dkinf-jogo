@@ -8,7 +8,7 @@
 #define TAMANHO_TILE 25
 #define LARGURA_JANELA (TAMANHO_TILE * COLUNAS)
 #define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
-#define FONTE_FASE 20
+#define FONTE_FASE TAMANHO_TILE - 5
 
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
 void desenharMapa(char mapa[LINHAS][COLUNAS]);
