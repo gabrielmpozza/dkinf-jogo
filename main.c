@@ -69,6 +69,14 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
         contador++;
     }
 
+    for (int l = contador; l < LINHAS; l++)
+    {
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            mapa[l][c] = ' ';
+        }
+    }
+
     fclose(arquivo);
 
     return true;
