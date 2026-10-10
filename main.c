@@ -10,6 +10,7 @@
 #define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
 
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
+void desenharMapa(char mapa[LINHAS][COLUNAS]);
 
 int main()
 {
@@ -38,6 +39,7 @@ int main()
         BeginDrawing();
 
         ClearBackground(BLACK);
+        desenharMapa(mapa);
 
         EndDrawing();
     }
@@ -98,4 +100,19 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
     fclose(arquivo);
 
     return true;
+}
+
+void desenharMapa(char mapa[LINHAS][COLUNAS])
+{
+
+    for (int l = 0; l < LINHAS; l++)
+    {
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            if (mapa[l][c] != ' ')
+            {
+                DrawRectangle(c * TAMANHO_TILE, l * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, WHITE);
+            }
+        }
+    }
 }
