@@ -47,9 +47,24 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
 
     while (contador < LINHAS && fgets(linha, COLUNAS + 3, arquivo) != NULL)
     {
+
+        bool fimDaLinha = false;
+
         for (int c = 0; c < COLUNAS; c++)
         {
-            mapa[contador][c] = linha[c];
+            if (linha[c] == '\n' || linha[c] == '\r' || linha[c] == '\0')
+            {
+                fimDaLinha = true;
+            }
+
+            if (fimDaLinha)
+            {
+                mapa[contador][c] = ' ';
+            }
+            else
+            {
+                mapa[contador][c] = linha[c];
+            }
         }
         contador++;
     }
