@@ -1,0 +1,119 @@
+#include <stdio.h>
+#include <raylib.h>
+#include "mapa.h"
+
+/*
+ * Lê o arquivo de mapa e preenche a matriz.
+ *   mapa: matriz LINHAS x COLUNAS que será preenchida
+ *   nome: nome do arquivo de mapa (ex.: "mapa1.txt")
+ * Retorna false se o arquivo não puder ser aberto, true caso contrário.
+ * Linhas curtas e linhas faltando são completadas com espaço (tile vazio).
+ */
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
+{
+    FILE *arquivo = fopen(nome, "r");
+
+    if (arquivo == NULL)
+    {
+        printf("Erro: nao foi possivel abrir o %s\n", nome);
+
+        return false;
+    }
+
+    printf("Arquivo aberto\n");
+
+    // 30 caracteres do mapa + '\r' + '\n' + '\0' (pior caso: arquivo CRLF lido no linux)
+    // ler a linha inteira garante que cada fgets corresponda a uma linha do arquivo
+    char linha[COLUNAS + 3];
+    int contador = 0; // quantas linhas ja foram gravadas no mapa
+
+    // contador < LINHAS vem primeiro: se o mapa ja estiver cheio, nem le a proxima linha
+    // isso impede gravar fora da matriz quando o arquivo tem linhas a mais
+    while (contador < LINHAS && fgets(linha, COLUNAS + 3, arquivo) != NULL)
+    {
+
+        // liga quando a linha acaba antes da coluna 30. a partir dai, tudo vira espaço
+        // para não copiar o '\r', o '\n', o '\0' nem o lixo que sobrou no buffer
+        bool fimDaLinha = false;
+
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            if (linha[c] == '\n' || linha[c] == '\r' || linha[c] == '\0')
+            {
+                fimDaLinha = true;
+            }
+
+            if (fimDaLinha)
+            {
+                mapa[contador][c] = ' ';
+            }
+            else
+            {
+                mapa[contador][c] = linha[c];
+            }
+        }
+        contador++;
+    }
+
+    // se o arquivo tiver menos de 30 linhas, completa o resto do mapa com espaco
+    for (int l = contador; l < LINHAS; l++)
+    {
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            mapa[l][c] = ' ';
+        }
+    }
+
+    fclose(arquivo);
+
+    return true;
+}
+
+/*
+ * desenha o mapa na tela, um quadrado colorido por caractere
+ * deve ser chamada entre BeginDrawing e EndDrawing
+ * na matriz é mapa[linha][coluna], mas na tela x = coluna e y = linha.
+ */
+void desenharMapa(char mapa[LINHAS][COLUNAS])
+{
+
+    for (int l = 0; l < LINHAS; l++)
+    {
+        for (int c = 0; c < COLUNAS; c++)
+        {
+            Color cor;
+
+            switch (mapa[l][c])
+            {
+            case 'Z': // plataforma
+                cor = RED;
+                break;
+            case 'H': // escada (so visual, sem efeito no jogo)
+                cor = SKYBLUE;
+                break;
+            case 'S': // subida de escada (ponta de baixo)
+                cor = BLUE;
+                break;
+            case 'D': // descida de escada (ponta de cima)
+                cor = DARKBLUE;
+                break;
+            case 'P': // posição inicial do jogador
+                cor = GREEN;
+                break;
+            case 'E': // inimigo
+                cor = ORANGE;
+                break;
+            case 'F': // porta de saida (fim da fase)
+                cor = GOLD;
+                break;
+            case ' ':     // vazio: nao desenha, fica a cor do fundo
+                continue; // pula para a próxima coluna, sem chegar no DrawRectangle
+            default:      // caractere invalido no arquivo: cor chamativa para achar o erro
+                cor = MAGENTA;
+                break;
+            }
+
+            DrawRectangle(c * TAMANHO_TILE, l * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, cor);
+        }
+    }
+}

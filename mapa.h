@@ -1,0 +1,21 @@
+#ifndef MAPA_H
+#define MAPA_H
+
+#include <stdbool.h>
+
+// dimensoes fixas do mapa, definidas pelo enunciado (30x30)
+#define COLUNAS 30
+#define LINHAS 30
+
+// lado de cada quadrado do mapa, em pixels
+// todo o resto do tamanho da tela eh calculado a partir dele
+#define TAMANHO_TILE 25
+
+// a janela tem exatamente o tamanho do mapa: x = colunas, y = linhas
+#define LARGURA_JANELA (TAMANHO_TILE * COLUNAS)
+#define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
+
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
+void desenharMapa(char mapa[LINHAS][COLUNAS]);
+
+#endif
