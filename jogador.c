@@ -23,7 +23,7 @@ void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS])
         destino < COLUNAS &&
         jogador->posicao.linha + 1 < LINHAS &&
         mapa[jogador->posicao.linha][destino] != 'Z' &&
-        mapa[jogador->posicao.linha + 1][destino] == 'Z')
+        (mapa[jogador->posicao.linha + 1][destino] == 'Z' || mapa[jogador->posicao.linha + 1][destino] == 'H'))
     {
         jogador->posicao.coluna = destino;
     }

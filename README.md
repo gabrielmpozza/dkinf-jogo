@@ -1,2 +1,6 @@
 ## Progresso
 - Semana 1: leitura do mapa do arquivo e desenho na janela
+
+## Decisões
+- O H também conta como chão: no topo da escada, o D fica em cima de um H,
+  e sem isso o jogador não conseguiria voltar para o D e descer.
