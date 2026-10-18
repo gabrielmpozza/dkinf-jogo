@@ -44,9 +44,10 @@ int main()
     {
         BeginDrawing();
 
-        // a ordem das chamadas eh a ordem das camadas: fundo, mapa, texto
+        // a ordem das chamadas eh a ordem das camadas: fundo, mapa, jogador, texto
         ClearBackground(BLACK);
         desenharMapa(mapa);
+        desenharJogador(jogador);
 
         // y centraliza o texto na altura da linha 0, qualquer que seja a fonte
         DrawText("Fase 1", 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);

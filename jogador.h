@@ -9,4 +9,7 @@ typedef struct
     float tempo;
     bool vivo;
 } Jogador;
+
+void desenharJogador(Jogador jogador);
+
 #endif
