@@ -15,7 +15,13 @@
 #define LARGURA_JANELA (TAMANHO_TILE * COLUNAS)
 #define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
 
-bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome);
+typedef struct
+{
+    int linha;
+    int coluna;
+} Posicao;
+
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador);
 void desenharMapa(char mapa[LINHAS][COLUNAS]);
 
 #endif

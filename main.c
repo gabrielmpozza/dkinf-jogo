@@ -9,7 +9,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <raylib.h>
-#include "mapa.h"
+#include "jogador.h"
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
@@ -17,9 +17,10 @@
 int main()
 {
     char mapa[LINHAS][COLUNAS] = {0};
+    Jogador jogador;
 
     // a funcao ja imprime a mensagem de erro: aqui so encerra
-    if (!carregarMapa(mapa, "mapa1.txt"))
+    if (!carregarMapa(mapa, "mapa1.txt", &jogador.posicao))
     {
         return EXIT_FAILURE;
     }
