@@ -19,7 +19,11 @@ void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS])
         destino--;
     }
 
-    if (destino >= 0 && destino < COLUNAS && mapa[jogador->posicao.linha][destino] != 'Z')
+    if (destino >= 0 &&
+        destino < COLUNAS &&
+        jogador->posicao.linha + 1 < LINHAS &&
+        mapa[jogador->posicao.linha][destino] != 'Z' &&
+        mapa[jogador->posicao.linha + 1][destino] == 'Z')
     {
         jogador->posicao.coluna = destino;
     }
