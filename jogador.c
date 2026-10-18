@@ -8,12 +8,22 @@ void desenharJogador(Jogador jogador)
 
 void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS])
 {
+    int destino;
+
     if (IsKeyPressed(KEY_RIGHT) || IsKeyPressed(KEY_D))
     {
-        jogador->posicao.coluna++;
+        destino = jogador->posicao.coluna + 1;
+        if (destino >= 0 && destino < COLUNAS)
+        {
+            jogador->posicao.coluna = destino;
+        }
     }
     else if (IsKeyPressed(KEY_LEFT) || IsKeyPressed(KEY_A))
     {
-        jogador->posicao.coluna--;
+        destino = jogador->posicao.coluna - 1;
+        if (destino >= 0 && destino < COLUNAS)
+        {
+            jogador->posicao.coluna = destino;
+        }
     }
 }
