@@ -42,6 +42,7 @@ int main()
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
     {
+        moverJogador(&jogador, mapa);
         BeginDrawing();
 
         // a ordem das chamadas eh a ordem das camadas: fundo, mapa, jogador, texto

@@ -11,5 +11,6 @@ typedef struct
 } Jogador;
 
 void desenharJogador(Jogador jogador);
+void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS]);
 
 #endif
