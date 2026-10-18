@@ -6,10 +6,13 @@
  * Lê o arquivo de mapa e preenche a matriz.
  *   mapa: matriz LINHAS x COLUNAS que será preenchida
  *   nome: nome do arquivo de mapa (ex.: "mapa1.txt")
- * Retorna false se o arquivo não puder ser aberto, true caso contrário.
+ *   inicioJogador: onde a função grava a posição do P encontrado no arquivo
+ * Retorna false se o arquivo não puder ser aberto ou se não tiver P,
+ * true caso contrário.
+ * O P é tirado da matriz (vira espaço): a matriz guarda só o que não se move.
  * Linhas curtas e linhas faltando são completadas com espaço (tile vazio).
  */
-bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
+bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador)
 {
     FILE *arquivo = fopen(nome, "r");
 
@@ -26,6 +29,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
     // ler a linha inteira garante que cada fgets corresponda a uma linha do arquivo
     char linha[COLUNAS + 3];
     int contador = 0; // quantas linhas ja foram gravadas no mapa
+    bool achouJogador = false;
 
     // contador < LINHAS vem primeiro: se o mapa ja estiver cheio, nem le a proxima linha
     // isso impede gravar fora da matriz quando o arquivo tem linhas a mais
@@ -49,7 +53,17 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
             }
             else
             {
-                mapa[contador][c] = linha[c];
+                if (linha[c] == 'P')
+                {
+                    mapa[contador][c] = ' ';
+                    inicioJogador->linha = contador;
+                    inicioJogador->coluna = c;
+                    achouJogador = true;
+                }
+                else
+                {
+                    mapa[contador][c] = linha[c];
+                }
             }
         }
         contador++;
@@ -65,6 +79,12 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome)
     }
 
     fclose(arquivo);
+
+    if (!achouJogador)
+    {
+        printf("Erro: o %s nao tem posicao inicial do jogador (P)\n", nome);
+        return false;
+    }
 
     return true;
 }
@@ -96,9 +116,6 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
                 break;
             case 'D': // descida de escada (ponta de cima)
                 cor = DARKBLUE;
-                break;
-            case 'P': // posição inicial do jogador
-                cor = GREEN;
                 break;
             case 'E': // inimigo
                 cor = ORANGE;
