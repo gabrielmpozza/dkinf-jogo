@@ -15,6 +15,9 @@
 #define LARGURA_JANELA (TAMANHO_TILE * COLUNAS)
 #define ALTURA_JANELA (TAMANHO_TILE * LINHAS)
 
+// posicao (linha, coluna) de algo no mapa: jogador e, depois, inimigos
+// fica aqui e nao em jogador.h para a dependencia ser num sentido so:
+// jogador.h inclui mapa.h, nunca o contrario (evita inclusao circular)
 typedef struct
 {
     int linha;

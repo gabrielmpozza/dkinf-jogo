@@ -13,14 +13,16 @@
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
+// fonte da mensagem de fase concluida: maior, para destacar no centro da tela
 #define FONTE_MENSAGEM (TAMANHO_TILE * 2)
+// espaco entre o texto da mensagem e a borda do quadro branco
 #define MARGEM_MENSAGEM (TAMANHO_TILE / 2)
 
 int main()
 {
     char mapa[LINHAS][COLUNAS] = {0};
     Jogador jogador;
-    bool faseConcluida = false;
+    bool faseConcluida = false; // ao chegar na porta, trava o movimento
 
     // a funcao ja imprime a mensagem de erro: aqui so encerra
     if (!carregarMapa(mapa, "mapa1.txt", &jogador.posicao))
@@ -28,6 +30,7 @@ int main()
         return EXIT_FAILURE;
     }
 
+    // carregarMapa so preenche a posicao; o resto do jogador comeca aqui
     jogador.tempo = 0.0;
     jogador.vivo = true;
 
@@ -48,6 +51,7 @@ int main()
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
     {
+        // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
         if (!faseConcluida)
         {
             moverJogador(&jogador, mapa);
@@ -70,6 +74,8 @@ int main()
 
         if (faseConcluida)
         {
+            // centraliza: posicao = (espaco da janela - tamanho do texto) / 2
+            // o quadro branco fica uma margem maior que o texto em cada lado
             int largura = MeasureText("Fase concluida", FONTE_MENSAGEM);
             int x = (LARGURA_JANELA - largura) / 2;
             int y = (ALTURA_JANELA - FONTE_MENSAGEM) / 2;
