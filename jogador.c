@@ -33,6 +33,20 @@ void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS])
         }
     }
 
+    if ((IsKeyPressed(KEY_DOWN) || IsKeyPressed(KEY_S)) && mapa[jogador->posicao.linha][jogador->posicao.coluna] == 'D')
+    {
+        int linhaBusca = jogador->posicao.linha + 1;
+        while (linhaBusca < LINHAS && mapa[linhaBusca][jogador->posicao.coluna] != 'S')
+        {
+            linhaBusca++;
+        }
+
+        if (linhaBusca < LINHAS)
+        {
+            jogador->posicao.linha = linhaBusca;
+        }
+    }
+
     if (destino >= 0 &&
         destino < COLUNAS &&
         jogador->posicao.linha + 1 < LINHAS &&
