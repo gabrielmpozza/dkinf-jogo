@@ -56,3 +56,8 @@ void moverJogador(Jogador *jogador, char mapa[LINHAS][COLUNAS])
         jogador->posicao.coluna = destino;
     }
 }
+
+bool chegouNaSaida(Jogador jogador, char mapa[LINHAS][COLUNAS])
+{
+    return mapa[jogador.posicao.linha][jogador.posicao.coluna] == 'F';
+}
