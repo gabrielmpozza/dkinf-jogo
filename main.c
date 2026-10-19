@@ -28,6 +28,9 @@ int main()
         return EXIT_FAILURE;
     }
 
+    jogador.tempo = 0.0;
+    jogador.vivo = true;
+
     // depuração: imprime a matriz no terminal para comparar com o arquivo
     for (int l = 0; l < LINHAS; l++)
     {
