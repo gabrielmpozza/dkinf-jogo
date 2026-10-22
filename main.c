@@ -10,6 +10,7 @@
 #include <stdlib.h>
 #include <raylib.h>
 #include "jogador.h"
+#include "inimigo.h"
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
@@ -23,12 +24,16 @@ int main()
     char mapa[LINHAS][COLUNAS] = {0};
     Jogador jogador;
     bool faseConcluida = false; // ao chegar na porta, trava o movimento
+    Inimigo inimigos[MAX_INIMIGOS];
+    int quantidadeInimigos;
 
     // a funcao ja imprime a mensagem de erro: aqui so encerra
     if (!carregarMapa(mapa, "mapa1.txt", &jogador.posicao))
     {
         return EXIT_FAILURE;
     }
+
+    carregarInimigos(mapa, inimigos, &quantidadeInimigos);
 
     // carregarMapa so preenche a posicao; o resto do jogador comeca aqui
     jogador.tempo = 0.0;
