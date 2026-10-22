@@ -73,6 +73,7 @@ int main()
         ClearBackground(BLACK);
         desenharMapa(mapa);
         desenharJogador(jogador);
+        desenharInimigos(inimigos, quantidadeInimigos);
 
         // y centraliza o texto na altura da linha 0, qualquer que seja a fonte
         DrawText("Fase 1", 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);

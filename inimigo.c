@@ -1,5 +1,6 @@
-#include "inimigo.h"
 #include <stdio.h>
+#include <raylib.h>
+#include "inimigo.h"
 
 void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int *quantidade)
 {
@@ -31,5 +32,13 @@ void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS]
     if (ignorados != 0)
     {
         printf("Aviso: %d inimigos ignorados (maximo: %d)\n", ignorados, MAX_INIMIGOS);
+    }
+}
+
+void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade)
+{
+    for (int i = 0; i < quantidade; i++)
+    {
+        DrawRectangle(inimigos[i].posicao.coluna * TAMANHO_TILE, inimigos[i].posicao.linha * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, ORANGE);
     }
 }

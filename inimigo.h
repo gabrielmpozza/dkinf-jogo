@@ -22,5 +22,6 @@ typedef struct
 } Inimigo;
 
 void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int *quantidade);
+void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade);
 
 #endif
