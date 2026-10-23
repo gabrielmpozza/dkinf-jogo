@@ -25,5 +25,6 @@ typedef struct
 void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int *quantidade);
 void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade);
 void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int quantidade);
+bool colidiuComInimigo(Posicao posicaoJogador, Inimigo inimigos[MAX_INIMIGOS], int quantidade);
 
 #endif

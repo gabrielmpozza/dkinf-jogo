@@ -52,7 +52,7 @@ int main()
     }
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
-    SetTargetFPS(30);
+    SetTargetFPS(60);
 
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
@@ -66,6 +66,11 @@ int main()
             acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
         }
 
+        if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+        {
+            printf("Colidiu!\n");
+        }
+
         // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
         if (!faseConcluida)
         {
@@ -75,6 +80,11 @@ int main()
         if (chegouNaSaida(jogador, mapa))
         {
             faseConcluida = true;
+        }
+
+        if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+        {
+            printf("Colidiu!\n");
         }
 
         BeginDrawing();

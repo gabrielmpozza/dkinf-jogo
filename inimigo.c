@@ -79,3 +79,16 @@ void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], i
         }
     }
 }
+
+bool colidiuComInimigo(Posicao posicaoJogador, Inimigo inimigos[MAX_INIMIGOS], int quantidade)
+{
+    for (int i = 0; i < quantidade; i++)
+    {
+        if ((posicaoJogador.coluna == inimigos[i].posicao.coluna) && (posicaoJogador.linha == inimigos[i].posicao.linha))
+        {
+            return true;
+        }
+    }
+
+    return false;
+}
