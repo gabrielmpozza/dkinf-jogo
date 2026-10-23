@@ -73,6 +73,7 @@ int main()
         // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
         if (!faseConcluida)
         {
+            jogador.tempo += GetFrameTime();
             moverJogador(&jogador, mapa);
         }
 
@@ -100,6 +101,7 @@ int main()
 
         // y centraliza o texto na altura da linha 0, qualquer que seja a fonte
         DrawText("Fase 1", 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
+        DrawText(TextFormat("Tempo: %.2f", jogador.tempo), LARGURA_JANELA / 2, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
 
         if (faseConcluida)
         {
