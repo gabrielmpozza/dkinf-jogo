@@ -19,6 +19,8 @@
 // espaco entre o texto da mensagem e a borda do quadro branco
 #define MARGEM_MENSAGEM (TAMANHO_TILE / 2)
 
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos);
+
 int main()
 {
     char mapa[LINHAS][COLUNAS] = {0};
@@ -28,17 +30,10 @@ int main()
     int quantidadeInimigos;
     float acumuladorInimigos = 0.0;
 
-    // a funcao ja imprime a mensagem de erro: aqui so encerra
-    if (!carregarMapa(mapa, "mapa1.txt", &jogador.posicao))
+    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
     {
         return EXIT_FAILURE;
     }
-
-    carregarInimigos(mapa, inimigos, &quantidadeInimigos);
-
-    // carregarMapa so preenche a posicao; o resto do jogador comeca aqui
-    jogador.tempo = 0.0;
-    jogador.vivo = true;
 
     // depuração: imprime a matriz no terminal para comparar com o arquivo
     for (int l = 0; l < LINHAS; l++)
@@ -68,7 +63,11 @@ int main()
 
         if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
         {
-            printf("Colidiu!\n");
+            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
+            {
+                CloseWindow();
+                return EXIT_FAILURE;
+            }
         }
 
         // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
@@ -84,7 +83,11 @@ int main()
 
         if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
         {
-            printf("Colidiu!\n");
+            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
+            {
+                CloseWindow();
+                return EXIT_FAILURE;
+            }
         }
 
         BeginDrawing();
@@ -115,4 +118,21 @@ int main()
     CloseWindow();
 
     return EXIT_SUCCESS;
+}
+
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos)
+{
+    if (!carregarMapa(mapa, "mapa1.txt", &jogador->posicao))
+    {
+        return false;
+    }
+
+    carregarInimigos(mapa, inimigos, quantidadeInimigos);
+
+    jogador->tempo = 0.0;
+    jogador->vivo = true;
+    *faseConcluida = false;
+    *acumuladorInimigos = 0.0;
+
+    return true;
 }
