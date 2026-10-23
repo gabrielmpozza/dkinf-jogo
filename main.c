@@ -19,7 +19,7 @@
 // espaco entre o texto da mensagem e a borda do quadro branco
 #define MARGEM_MENSAGEM (TAMANHO_TILE / 2)
 
-bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos);
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa);
 
 int main()
 {
@@ -29,8 +29,11 @@ int main()
     Inimigo inimigos[MAX_INIMIGOS];
     int quantidadeInimigos;
     float acumuladorInimigos = 0.0;
+    int fase = 1;
+    char nomeMapa[20];
+    snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
 
-    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
+    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
         return EXIT_FAILURE;
     }
@@ -63,7 +66,7 @@ int main()
 
         if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
         {
-            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
+            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
             {
                 CloseWindow();
                 return EXIT_FAILURE;
@@ -84,7 +87,7 @@ int main()
 
         if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
         {
-            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos))
+            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
             {
                 CloseWindow();
                 return EXIT_FAILURE;
@@ -122,9 +125,9 @@ int main()
     return EXIT_SUCCESS;
 }
 
-bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos)
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa)
 {
-    if (!carregarMapa(mapa, "mapa1.txt", &jogador->posicao))
+    if (!carregarMapa(mapa, nomeMapa, &jogador->posicao))
     {
         return false;
     }
