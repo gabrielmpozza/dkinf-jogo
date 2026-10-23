@@ -26,6 +26,7 @@ int main()
     bool faseConcluida = false; // ao chegar na porta, trava o movimento
     Inimigo inimigos[MAX_INIMIGOS];
     int quantidadeInimigos;
+    float acumuladorInimigos = 0.0;
 
     // a funcao ja imprime a mensagem de erro: aqui so encerra
     if (!carregarMapa(mapa, "mapa1.txt", &jogador.posicao))
@@ -51,11 +52,20 @@ int main()
     }
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
-    SetTargetFPS(60);
+    SetTargetFPS(30);
 
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
     {
+
+        acumuladorInimigos += GetFrameTime();
+
+        if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
+        {
+            moverInimigos(mapa, inimigos, quantidadeInimigos);
+            acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
+        }
+
         // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
         if (!faseConcluida)
         {

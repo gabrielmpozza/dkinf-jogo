@@ -42,3 +42,40 @@ void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade)
         DrawRectangle(inimigos[i].posicao.coluna * TAMANHO_TILE, inimigos[i].posicao.linha * TAMANHO_TILE, TAMANHO_TILE, TAMANHO_TILE, ORANGE);
     }
 }
+
+void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int quantidade)
+{
+    for (int i = 0; i < quantidade; i++)
+    {
+        int destino = inimigos[i].posicao.coluna;
+
+        if (inimigos[i].direcao == DIREITA)
+        {
+            destino++;
+        }
+        else
+        {
+            destino--;
+        }
+
+        if (destino >= 0 &&
+            destino < COLUNAS &&
+            inimigos[i].posicao.linha + 1 < LINHAS &&
+            mapa[inimigos[i].posicao.linha][destino] != 'Z' &&
+            (mapa[inimigos[i].posicao.linha + 1][destino] == 'Z' || mapa[inimigos[i].posicao.linha + 1][destino] == 'H'))
+        {
+            inimigos[i].posicao.coluna = destino;
+        }
+        else
+        {
+            if (inimigos[i].direcao == DIREITA)
+            {
+                inimigos[i].direcao = ESQUERDA;
+            }
+            else
+            {
+                inimigos[i].direcao = DIREITA;
+            }
+        }
+    }
+}

@@ -6,6 +6,7 @@
 // limite de inimigos por mapa: o vetor tem tamanho fixo,
 // e um contador separado diz quantos estao em uso
 #define MAX_INIMIGOS 20
+#define VELOCIDADE_INIMIGO 2.0
 
 // direcao em que o inimigo anda; inverte ao encontrar parede ou buraco
 typedef enum
@@ -23,5 +24,6 @@ typedef struct
 
 void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int *quantidade);
 void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade);
+void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int quantidade);
 
 #endif
