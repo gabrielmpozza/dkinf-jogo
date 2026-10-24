@@ -67,6 +67,8 @@ int main()
 
             if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
             {
+                fase = 1;
+                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
                 if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                 {
                     CloseWindow();
@@ -94,6 +96,8 @@ int main()
 
             if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
             {
+                fase = 1;
+                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
                 if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                 {
                     CloseWindow();

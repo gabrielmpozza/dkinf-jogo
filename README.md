@@ -5,3 +5,5 @@
 ## Decisões
 - O H também conta como chão: no topo da escada, o D fica em cima de um H,
   e sem isso o jogador não conseguiria voltar para o D e descer.
+- O jogador tem uma vida: ao morrer, é game over e o jogo volta para a fase 1
+  com o tempo zerado, como no Donkey Kong original ao perder a última vida.
