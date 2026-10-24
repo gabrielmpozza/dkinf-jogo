@@ -14,7 +14,7 @@
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
-// fonte da mensagem de fase concluida: maior, para destacar no centro da tela
+// fonte da mensagem de Venceu: maior, para destacar no centro da tela
 #define FONTE_MENSAGEM (TAMANHO_TILE * 2)
 // espaco entre o texto da mensagem e a borda do quadro branco
 #define MARGEM_MENSAGEM (TAMANHO_TILE / 2)
@@ -55,42 +55,50 @@ int main()
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
     {
-
-        acumuladorInimigos += GetFrameTime();
-
-        if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
-        {
-            moverInimigos(mapa, inimigos, quantidadeInimigos);
-            acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
-        }
-
-        if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
-        {
-            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
-            {
-                CloseWindow();
-                return EXIT_FAILURE;
-            }
-        }
-
-        // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
         if (!faseConcluida)
         {
-            jogador.tempo += GetFrameTime();
-            moverJogador(&jogador, mapa);
-        }
+            acumuladorInimigos += GetFrameTime();
 
-        if (chegouNaSaida(jogador, mapa))
-        {
-            faseConcluida = true;
-        }
-
-        if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
-        {
-            if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+            if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
             {
-                CloseWindow();
-                return EXIT_FAILURE;
+                moverInimigos(mapa, inimigos, quantidadeInimigos);
+                acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
+            }
+
+            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            {
+                if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                {
+                    CloseWindow();
+                    return EXIT_FAILURE;
+                }
+            }
+
+            // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
+            if (!faseConcluida)
+            {
+                jogador.tempo += GetFrameTime();
+                moverJogador(&jogador, mapa);
+            }
+
+            if (!faseConcluida && chegouNaSaida(jogador, mapa))
+            {
+                fase++;
+                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
+                if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                {
+                    faseConcluida = true;
+                    fase--;
+                }
+            }
+
+            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            {
+                if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                {
+                    CloseWindow();
+                    return EXIT_FAILURE;
+                }
             }
         }
 
@@ -110,11 +118,11 @@ int main()
         {
             // centraliza: posicao = (espaco da janela - tamanho do texto) / 2
             // o quadro branco fica uma margem maior que o texto em cada lado
-            int largura = MeasureText("Fase concluida", FONTE_MENSAGEM);
+            int largura = MeasureText("Venceu", FONTE_MENSAGEM);
             int x = (LARGURA_JANELA - largura) / 2;
             int y = (ALTURA_JANELA - FONTE_MENSAGEM) / 2;
             DrawRectangle(x - MARGEM_MENSAGEM, y - MARGEM_MENSAGEM, largura + 2 * MARGEM_MENSAGEM, FONTE_MENSAGEM + 2 * MARGEM_MENSAGEM, WHITE);
-            DrawText("Fase concluida", x, y, FONTE_MENSAGEM, GOLD);
+            DrawText("Venceu", x, y, FONTE_MENSAGEM, GOLD);
         }
 
         EndDrawing();
