@@ -7,3 +7,4 @@
   e sem isso o jogador não conseguiria voltar para o D e descer.
 - O jogador tem uma vida: ao morrer, é game over e o jogo volta para a fase 1
   com o tempo zerado, como no Donkey Kong original ao perder a última vida.
+- O tempo é o total do jogo: continua ao passar de fase e só zera ao morrer.

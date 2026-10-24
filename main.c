@@ -85,6 +85,8 @@ int main()
 
             if (!faseConcluida && chegouNaSaida(jogador, mapa))
             {
+                float tempoAtual = jogador.tempo;
+
                 fase++;
                 snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
                 if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
@@ -92,6 +94,7 @@ int main()
                     faseConcluida = true;
                     fase--;
                 }
+                jogador.tempo = tempoAtual;
             }
 
             if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
