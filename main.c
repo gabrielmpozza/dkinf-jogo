@@ -55,8 +55,11 @@ int main()
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose())
     {
+        // toda a atualizacao para depois da vitoria: nada mais se move
         if (!faseConcluida)
         {
+            // acumulador: soma o tempo real de cada quadro e move os inimigos
+            // a cada (1 / VELOCIDADE_INIMIGO) segundos, independente do FPS
             acumuladorInimigos += GetFrameTime();
 
             if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
@@ -65,6 +68,9 @@ int main()
                 acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
             }
 
+            // colisao verificada duas vezes: depois dos inimigos e depois do jogador;
+            // com uma so, eles poderiam trocar de lugar sem nunca estar na mesma casa
+            // morrer eh game over: volta para a fase 1 com o tempo zerado
             if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
             {
                 fase = 1;
@@ -83,6 +89,8 @@ int main()
                 moverJogador(&jogador, mapa);
             }
 
+            // porta: carrega o proximo mapa; se nao existir, acabaram as fases e eh vitoria
+            // o tempo eh guardado e devolvido para continuar contando entre as fases
             if (!faseConcluida && chegouNaSaida(jogador, mapa))
             {
                 float tempoAtual = jogador.tempo;
@@ -140,6 +148,8 @@ int main()
     return EXIT_SUCCESS;
 }
 
+// deixa o jogo no estado inicial da fase indicada: recarrega o mapa e os inimigos,
+// zera o tempo e o acumulador; serve para comecar o jogo e para reiniciar ao morrer
 bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa)
 {
     if (!carregarMapa(mapa, nomeMapa, &jogador->posicao))

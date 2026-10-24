@@ -43,6 +43,7 @@ void desenharInimigos(Inimigo inimigos[MAX_INIMIGOS], int quantidade)
     }
 }
 
+// mesmas regras do jogador: dentro da matriz, nao eh parede e tem chao embaixo
 void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int quantidade)
 {
     for (int i = 0; i < quantidade; i++)

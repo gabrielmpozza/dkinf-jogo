@@ -1,6 +1,7 @@
 ## Progresso
 - Semana 1: leitura do mapa do arquivo e desenho na janela
 - Semana 2: módulos (mapa, jogador), movimento, escadas e porta de saída
+- Semana 3: inimigos, colisão, reinício, cronômetro e várias fases
 
 ## Decisões
 - O H também conta como chão: no topo da escada, o D fica em cima de um H,

@@ -23,8 +23,6 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
         return false;
     }
 
-    printf("Arquivo aberto\n");
-
     // 30 caracteres do mapa + '\r' + '\n' + '\0' (pior caso: arquivo CRLF lido no linux)
     // ler a linha inteira garante que cada fgets corresponda a uma linha do arquivo
     char linha[COLUNAS + 3];
@@ -116,9 +114,6 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
                 break;
             case 'D': // descida de escada (ponta de cima)
                 cor = DARKBLUE;
-                break;
-            case 'E': // inimigo
-                cor = ORANGE;
                 break;
             case 'F': // porta de saida (fim da fase)
                 cor = GOLD;
