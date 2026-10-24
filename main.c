@@ -89,6 +89,17 @@ int main()
                 moverJogador(&jogador, mapa);
             }
 
+            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            {
+                fase = 1;
+                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
+                if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                {
+                    CloseWindow();
+                    return EXIT_FAILURE;
+                }
+            }
+
             // porta: carrega o proximo mapa; se nao existir, acabaram as fases e eh vitoria
             // o tempo eh guardado e devolvido para continuar contando entre as fases
             if (!faseConcluida && chegouNaSaida(jogador, mapa))
@@ -103,17 +114,6 @@ int main()
                     fase--;
                 }
                 jogador.tempo = tempoAtual;
-            }
-
-            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
-            {
-                fase = 1;
-                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
-                {
-                    CloseWindow();
-                    return EXIT_FAILURE;
-                }
             }
         }
 
