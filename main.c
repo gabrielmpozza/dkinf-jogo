@@ -137,23 +137,29 @@ int main()
 
         // a ordem das chamadas eh a ordem das camadas: fundo, mapa, jogador, texto
         ClearBackground(BLACK);
-        desenharMapa(mapa);
-        desenharJogador(jogador);
-        desenharInimigos(inimigos, quantidadeInimigos);
 
-        // y centraliza o texto na altura da linha 0, qualquer que seja a fonte
-        DrawText(TextFormat("Fase %d", fase), 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
-        DrawText(TextFormat("Tempo: %.2f", jogador.tempo), LARGURA_JANELA / 2, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
-
-        if (faseConcluida)
+        switch (estado)
         {
-            // centraliza: posicao = (espaco da janela - tamanho do texto) / 2
-            // o quadro branco fica uma margem maior que o texto em cada lado
-            int largura = MeasureText("Venceu", FONTE_MENSAGEM);
-            int x = (LARGURA_JANELA - largura) / 2;
-            int y = (ALTURA_JANELA - FONTE_MENSAGEM) / 2;
-            DrawRectangle(x - MARGEM_MENSAGEM, y - MARGEM_MENSAGEM, largura + 2 * MARGEM_MENSAGEM, FONTE_MENSAGEM + 2 * MARGEM_MENSAGEM, WHITE);
-            DrawText("Venceu", x, y, FONTE_MENSAGEM, GOLD);
+        case JOGANDO:
+            desenharMapa(mapa);
+            desenharJogador(jogador);
+            desenharInimigos(inimigos, quantidadeInimigos);
+
+            // y centraliza o texto na altura da linha 0, qualquer que seja a fonte
+            DrawText(TextFormat("Fase %d", fase), 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
+            DrawText(TextFormat("Tempo: %.2f", jogador.tempo), LARGURA_JANELA / 2, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
+
+            if (faseConcluida)
+            {
+                // centraliza: posicao = (espaco da janela - tamanho do texto) / 2
+                // o quadro branco fica uma margem maior que o texto em cada lado
+                int largura = MeasureText("Venceu", FONTE_MENSAGEM);
+                int x = (LARGURA_JANELA - largura) / 2;
+                int y = (ALTURA_JANELA - FONTE_MENSAGEM) / 2;
+                DrawRectangle(x - MARGEM_MENSAGEM, y - MARGEM_MENSAGEM, largura + 2 * MARGEM_MENSAGEM, FONTE_MENSAGEM + 2 * MARGEM_MENSAGEM, WHITE);
+                DrawText("Venceu", x, y, FONTE_MENSAGEM, GOLD);
+            }
+            break;
         }
 
         EndDrawing();
