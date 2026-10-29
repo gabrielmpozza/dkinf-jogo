@@ -42,7 +42,8 @@ int main()
     int fase = 1;
     char nomeMapa[20];
     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-    Estado estado = JOGANDO;
+    Estado estado = MENU;
+    int opcaoMenu = 0;
 
     if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
@@ -68,6 +69,26 @@ int main()
     {
         switch (estado)
         {
+        case MENU:
+
+            if (IsKeyPressed(KEY_DOWN))
+            {
+                opcaoMenu++;
+                if (opcaoMenu > 2)
+                {
+                    opcaoMenu = 0;
+                }
+            }
+            else if (IsKeyPressed(KEY_UP))
+            {
+                opcaoMenu--;
+                if (opcaoMenu < 0)
+                {
+                    opcaoMenu = 2;
+                }
+            }
+
+            break;
         case JOGANDO:
             // toda a atualizacao para depois da vitoria: nada mais se move
             if (!faseConcluida)
@@ -140,6 +161,12 @@ int main()
 
         switch (estado)
         {
+        case MENU:
+            DrawText("Donkey Kong", (LARGURA_JANELA - MeasureText("Donkey Kong", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
+            DrawText("Novo jogo", (LARGURA_JANELA - MeasureText("Novo jogo", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, opcaoMenu == 0 ? GOLD : WHITE);
+            DrawText("Ranking", (LARGURA_JANELA - MeasureText("Ranking", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, opcaoMenu == 1 ? GOLD : WHITE);
+            DrawText("Sair", (LARGURA_JANELA - MeasureText("Sair", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, opcaoMenu == 2 ? GOLD : WHITE);
+            break;
         case JOGANDO:
             desenharMapa(mapa);
             desenharJogador(jogador);
