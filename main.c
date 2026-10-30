@@ -64,6 +64,7 @@ int main()
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
     SetTargetFPS(60);
+    SetExitKey(KEY_NULL);
 
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose() && !sair)
