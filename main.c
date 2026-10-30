@@ -44,6 +44,7 @@ int main()
     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
     Estado estado = MENU;
     int opcaoMenu = 0;
+    bool sair = false;
 
     if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
@@ -65,7 +66,7 @@ int main()
     SetTargetFPS(60);
 
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
-    while (!WindowShouldClose())
+    while (!WindowShouldClose() && !sair)
     {
         switch (estado)
         {
@@ -85,6 +86,17 @@ int main()
                 if (opcaoMenu < 0)
                 {
                     opcaoMenu = 2;
+                }
+            }
+            else if (IsKeyPressed(KEY_ENTER))
+            {
+                if (opcaoMenu == 0)
+                {
+                    estado = JOGANDO;
+                }
+                else if (opcaoMenu == 2)
+                {
+                    sair = true;
                 }
             }
 
