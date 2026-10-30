@@ -30,6 +30,7 @@ typedef enum
 } Estado;
 
 bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa);
+void navegarMenu(int *opcao, int quantidadeOpcoes);
 
 int main()
 {
@@ -44,6 +45,7 @@ int main()
     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
     Estado estado = MENU;
     int opcaoMenu = 0;
+    int opcaoPausa = 0;
     bool sair = false;
 
     if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
@@ -73,23 +75,9 @@ int main()
         {
         case MENU:
 
-            if (IsKeyPressed(KEY_DOWN))
-            {
-                opcaoMenu++;
-                if (opcaoMenu > 2)
-                {
-                    opcaoMenu = 0;
-                }
-            }
-            else if (IsKeyPressed(KEY_UP))
-            {
-                opcaoMenu--;
-                if (opcaoMenu < 0)
-                {
-                    opcaoMenu = 2;
-                }
-            }
-            else if (IsKeyPressed(KEY_ENTER))
+            navegarMenu(&opcaoMenu, 3);
+
+            if (IsKeyPressed(KEY_ENTER))
             {
                 if (opcaoMenu == 0)
                 {
@@ -110,6 +98,11 @@ int main()
 
             break;
         case JOGANDO:
+            if (IsKeyPressed(KEY_TAB))
+            {
+                estado = PAUSA;
+                break;
+            }
             // toda a atualizacao para depois da vitoria: nada mais se move
             if (!faseConcluida)
             {
@@ -172,6 +165,11 @@ int main()
                 }
             }
             break;
+        case PAUSA:
+
+            navegarMenu(&opcaoPausa, 3);
+
+            break;
         }
 
         BeginDrawing();
@@ -207,6 +205,12 @@ int main()
                 DrawText("Venceu", x, y, FONTE_MENSAGEM, GOLD);
             }
             break;
+        case PAUSA:
+            DrawText("Pausado", (LARGURA_JANELA - MeasureText("Pausado", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
+            DrawText("Continuar", (LARGURA_JANELA - MeasureText("Continuar", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, opcaoPausa == 0 ? GOLD : WHITE);
+            DrawText("Voltar ao menu", (LARGURA_JANELA - MeasureText("Voltar ao menu", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, opcaoPausa == 1 ? GOLD : WHITE);
+            DrawText("Sair", (LARGURA_JANELA - MeasureText("Sair", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, opcaoPausa == 2 ? GOLD : WHITE);
+            break;
         }
 
         EndDrawing();
@@ -234,4 +238,24 @@ bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcl
     *acumuladorInimigos = 0.0;
 
     return true;
+}
+
+void navegarMenu(int *opcao, int quantidadeOpcoes)
+{
+    if (IsKeyPressed(KEY_DOWN))
+    {
+        (*opcao)++;
+        if (*opcao > (quantidadeOpcoes - 1))
+        {
+            *opcao = 0;
+        }
+    }
+    else if (IsKeyPressed(KEY_UP))
+    {
+        (*opcao)--;
+        if (*opcao < 0)
+        {
+            *opcao = (quantidadeOpcoes - 1);
+        }
+    }
 }
