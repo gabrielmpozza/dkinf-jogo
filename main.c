@@ -101,6 +101,7 @@ int main()
             if (IsKeyPressed(KEY_TAB))
             {
                 estado = PAUSA;
+                opcaoPausa = 0;
                 break;
             }
             // toda a atualizacao para depois da vitoria: nada mais se move
@@ -168,6 +169,22 @@ int main()
         case PAUSA:
 
             navegarMenu(&opcaoPausa, 3);
+
+            if (IsKeyPressed(KEY_ENTER))
+            {
+                if (opcaoPausa == 0)
+                {
+                    estado = JOGANDO;
+                }
+                else if (opcaoPausa == 1)
+                {
+                    estado = MENU;
+                }
+                else if (opcaoPausa == 2)
+                {
+                    sair = true;
+                }
+            }
 
             break;
         }
