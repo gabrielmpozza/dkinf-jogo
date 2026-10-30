@@ -11,3 +11,5 @@
 - O tempo é o total do jogo: continua ao passar de fase e só zera ao morrer.
 - O Esc não fecha o jogo, para o jogador não perder a partida por engano.
   Para sair, use o "Sair" do menu ou o X da janela.
+- O jogador tem uma vida: ao morrer, vai para a tela de game over e volta ao menu.
+  Só a vitória (terminar todas as fases) concorre ao ranking, pelo tempo total.

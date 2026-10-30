@@ -122,13 +122,9 @@ int main()
                 // morrer eh game over: volta para a fase 1 com o tempo zerado
                 if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
                 {
-                    fase = 1;
-                    snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
-                    {
-                        CloseWindow();
-                        return EXIT_FAILURE;
-                    }
+                    jogador.vivo = false;
+                    estado = FIM;
+                    break;
                 }
 
                 // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
@@ -140,13 +136,9 @@ int main()
 
                 if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
                 {
-                    fase = 1;
-                    snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
-                    {
-                        CloseWindow();
-                        return EXIT_FAILURE;
-                    }
+                    jogador.vivo = false;
+                    estado = FIM;
+                    break;
                 }
 
                 // porta: carrega o proximo mapa; se nao existir, acabaram as fases e eh vitoria
@@ -159,7 +151,7 @@ int main()
                     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
                     if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                     {
-                        faseConcluida = true;
+                        estado = FIM;
                         fase--;
                     }
                     jogador.tempo = tempoAtual;
@@ -186,6 +178,12 @@ int main()
                 }
             }
 
+            break;
+        case FIM:
+            if (IsKeyPressed(KEY_ENTER))
+            {
+                estado = MENU;
+            }
             break;
         }
 
@@ -227,6 +225,25 @@ int main()
             DrawText("Continuar", (LARGURA_JANELA - MeasureText("Continuar", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, opcaoPausa == 0 ? GOLD : WHITE);
             DrawText("Voltar ao menu", (LARGURA_JANELA - MeasureText("Voltar ao menu", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, opcaoPausa == 1 ? GOLD : WHITE);
             DrawText("Sair", (LARGURA_JANELA - MeasureText("Sair", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, opcaoPausa == 2 ? GOLD : WHITE);
+            break;
+        case FIM:
+            if (jogador.vivo)
+            {
+                DrawText("Vitoria", (LARGURA_JANELA - MeasureText("Vitoria", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
+            }
+            else
+            {
+                DrawText("Game over", (LARGURA_JANELA - MeasureText("Game over", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, RED);
+            }
+
+            DrawText(TextFormat("Tempo: %.2f", jogador.tempo),
+                     (LARGURA_JANELA - MeasureText(TextFormat("Tempo: %.2f", jogador.tempo), FONTE_FASE)) / 2,
+                     ALTURA_JANELA / 2, FONTE_FASE, WHITE);
+
+            DrawText("Enter para voltar ao menu",
+                     (LARGURA_JANELA - MeasureText("Enter para voltar ao menu", FONTE_FASE)) / 2,
+                     ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, GRAY);
+
             break;
         }
 
