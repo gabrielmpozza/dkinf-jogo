@@ -93,6 +93,13 @@ int main()
             {
                 if (opcaoMenu == 0)
                 {
+                    fase = 1;
+                    snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
+                    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                    {
+                        CloseWindow();
+                        return EXIT_FAILURE;
+                    }
                     estado = JOGANDO;
                 }
                 else if (opcaoMenu == 2)
