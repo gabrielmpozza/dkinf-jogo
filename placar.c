@@ -38,3 +38,36 @@ void salvarPlacar(TIPO_PLACAR placar[MAX_PLACAR])
 
     fclose(arquivo);
 }
+
+int posicaoNoPlacar(TIPO_PLACAR placar[MAX_PLACAR], double tempoNovo)
+{
+
+    for (int i = 0; i < MAX_PLACAR; i++)
+    {
+        if (tempoNovo < placar[i].tempo)
+        {
+            return i;
+        }
+    }
+
+    return -1;
+}
+
+void inserirNoPlacar(TIPO_PLACAR placar[MAX_PLACAR], int posicao, const char *nome, double tempo)
+{
+
+    if (posicao < 0 || posicao >= MAX_PLACAR)
+    {
+        return;
+    }
+
+    for (int i = MAX_PLACAR - 1; i > posicao; i--)
+    {
+        placar[i] = placar[i - 1];
+    }
+
+    snprintf(placar[posicao].nome, sizeof(placar[posicao].nome), "%s", nome);
+    placar[posicao].time = 0;
+    placar[posicao].tempo = tempo;
+    placar[posicao].pontuacao = 0.0;
+}
