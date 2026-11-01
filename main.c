@@ -13,11 +13,12 @@
 #include "inimigo.h"
 #include "placar.h"
 
-// fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
+// fonte dos textos pequenos (HUD, opcoes, dicas): menor que o tile, cabe na linha 0
 #define FONTE_FASE (TAMANHO_TILE - 5)
 // fonte dos titulos (menu, pausa, fim, recorde, ranking): maior, para destacar
 #define FONTE_MENSAGEM (TAMANHO_TILE * 2)
 
+// telas do jogo (maquina de estado): cada uma tem sua atualizacao e seu desenho
 typedef enum
 {
     MENU,
@@ -42,10 +43,12 @@ int main()
     char nomeMapa[20];
     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
     Estado estado = MENU;
+    // opcao destacada em cada menu (0 = primeira): cada menu guarda a sua
     int opcaoMenu = 0;
     int opcaoPausa = 0;
     bool sair = false;
     TIPO_PLACAR placar[MAX_PLACAR];
+    // nome digitado na tela de recorde: ate 19 letras + '\0'
     char nomeDigitado[20] = "";
     int tamanhoNome = 0;
     int tecla = 0;
@@ -70,11 +73,13 @@ int main()
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
     SetTargetFPS(60);
+    // ESC nao fecha o jogo: a pausa eh no tab
     SetExitKey(KEY_NULL);
 
     // laco do jogo: cada volta e um quadro, redesenhado inteiro do zero
     while (!WindowShouldClose() && !sair)
     {
+        // atualizacao: cada estado le o teclado e decide para onde ir
         switch (estado)
         {
         case MENU:
@@ -106,6 +111,7 @@ int main()
 
             break;
         case JOGANDO:
+            // o break sai do case antes de mover qualquer coisa: o jogo congela na pausa
             if (IsKeyPressed(KEY_TAB))
             {
                 estado = PAUSA;
@@ -154,6 +160,7 @@ int main()
                 snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
                 if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                 {
+                    // nao existe o proximo mapa: acabaram as fases, eh vitoria (vivo continua true)
                     estado = FIM;
                     fase--;
                 }
@@ -184,6 +191,7 @@ int main()
         case FIM:
             if (IsKeyPressed(KEY_ENTER))
             {
+                // so vitoria concorre ao ranking, e so se o tempo entra no top 10
                 if (jogador.vivo)
                 {
                     if (posicaoNoPlacar(placar, jogador.tempo) != -1)
@@ -205,6 +213,7 @@ int main()
             break;
         case DIGITAR_NOME:
 
+            // letra digitada neste quadro, ou o 0 se nenhuma; nao espera o jogador
             tecla = GetCharPressed();
 
             if (tecla != 0 && tamanhoNome < 19)
@@ -242,10 +251,12 @@ int main()
         // a ordem das chamadas eh a ordem das camadas: fundo, mapa, jogador, texto
         ClearBackground(BLACK);
 
+        // desenho: cada estado desenha a sua tela
         switch (estado)
         {
         case MENU:
             DrawText("Donkey Kong", (LARGURA_JANELA - MeasureText("Donkey Kong", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
+            // opcao selecionada em dourado, as outras em branco
             DrawText("Novo jogo", (LARGURA_JANELA - MeasureText("Novo jogo", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, opcaoMenu == 0 ? GOLD : WHITE);
             DrawText("Ranking", (LARGURA_JANELA - MeasureText("Ranking", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, opcaoMenu == 1 ? GOLD : WHITE);
             DrawText("Sair", (LARGURA_JANELA - MeasureText("Sair", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, opcaoMenu == 2 ? GOLD : WHITE);
@@ -343,6 +354,7 @@ bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, Inimigo inimigo
     return true;
 }
 
+// setas mudam a opcao destacada; passando do fim volta ao comeco e vice-versa
 void navegarMenu(int *opcao, int quantidadeOpcoes)
 {
     if (IsKeyPressed(KEY_DOWN))

@@ -2,6 +2,8 @@
 #include <raylib.h>
 #include "inimigo.h"
 
+// procura os 'E' no mapa e guarda cada um no vetor, comecando para a direita;
+// o 'E' vira espaco: a partir daqui o inimigo vive no vetor, nao na matriz
 void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], int *quantidade)
 {
     *quantidade = 0;
@@ -22,6 +24,7 @@ void carregarInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS]
                 }
                 else
                 {
+                    // vetor cheio: o inimigo extra eh ignorado, sem escrever fora do vetor
                     ignorados++;
                 }
                 mapa[l][c] = ' ';
@@ -69,6 +72,7 @@ void moverInimigos(char mapa[LINHAS][COLUNAS], Inimigo inimigos[MAX_INIMIGOS], i
         }
         else
         {
+            // bateu na parede, borda ou buraco: vira e anda para o outro lado no proximo passo
             if (inimigos[i].direcao == DIREITA)
             {
                 inimigos[i].direcao = ESQUERDA;

@@ -7,14 +7,12 @@
 ## Decisões
 - O H também conta como chão: no topo da escada, o D fica em cima de um H,
   e sem isso o jogador não conseguiria voltar para o D e descer.
-- O jogador tem uma vida: ao morrer, é game over e o jogo volta para a fase 1
-  com o tempo zerado, como no Donkey Kong original ao perder a última vida.
-- O tempo é o total do jogo: continua ao passar de fase e só zera ao morrer.
-- O Esc não fecha o jogo, para o jogador não perder a partida por engano.
-  Para sair, use o "Sair" do menu ou o X da janela.
-- O jogador tem uma vida: ao morrer, vai para a tela de game over e volta ao menu.
-  Só a vitória (terminar todas as fases) concorre ao ranking, pelo tempo total.
-- Pausa no TAB: o Esc está desativado para não fechar o jogo sem querer
-- Ranking ordenado por tempo total (menor é melhor); só entram vitórias
-- Nome no ranking: até 19 letras, não aceita nome vazio
-- `placar.bin` não vai para o repositório: é gerado pelo jogo
+- O jogador tem uma vida, como no Donkey Kong original ao perder a última vida:
+  ao morrer, vai para a tela de game over e depois volta ao menu.
+- O tempo é o total do jogo: continua ao passar de fase e zera a cada novo jogo.
+- A pausa é no TAB. O Esc está desativado, para o jogador não fechar o jogo por engano;
+  para sair, use o "Sair" do menu ou o X da janela.
+- Ranking: só vitórias (terminar todas as fases) entram, ordenadas pelo tempo total
+  (menor é melhor). Guarda os 10 melhores.
+- Nome no ranking: até 19 letras; não aceita nome vazio.
+- O `placar.bin` não vai para o repositório: ele é gerado pelo jogo.

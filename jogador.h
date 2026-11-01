@@ -7,7 +7,7 @@
 typedef struct
 {
     Posicao posicao;
-    float tempo;
+    float tempo; // tempo total do jogo, em segundos: continua contando entre as fases
     bool vivo;
 } Jogador;
 

@@ -40,6 +40,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
 
         for (int c = 0; c < COLUNAS; c++)
         {
+            // '\n': fim normal; '\r': arquivo CRLF; '\0': ultima linha sem Enter
             if (linha[c] == '\n' || linha[c] == '\r' || linha[c] == '\0')
             {
                 fimDaLinha = true;
@@ -106,7 +107,7 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
             case 'Z': // plataforma
                 cor = RED;
                 break;
-            case 'H': // escada (so visual, sem efeito no jogo)
+            case 'H': // escada: conta como chao, mas so se sobe pelo S
                 cor = SKYBLUE;
                 break;
             case 'S': // subida de escada (ponta de baixo)
