@@ -97,6 +97,10 @@ int main()
                     }
                     estado = JOGANDO;
                 }
+                else if (opcaoMenu == 1)
+                {
+                    estado = RANKING;
+                }
                 else if (opcaoMenu == 2)
                 {
                     sair = true;
@@ -230,9 +234,15 @@ int main()
                 int posicao = posicaoNoPlacar(placar, jogador.tempo);
                 inserirNoPlacar(placar, posicao, nomeDigitado, jogador.tempo);
                 salvarPlacar(placar);
-                estado = MENU;
+                estado = RANKING;
             }
 
+            break;
+        case RANKING:
+            if (IsKeyPressed(KEY_ENTER))
+            {
+                estado = MENU;
+            }
             break;
         }
 
@@ -299,6 +309,30 @@ int main()
             DrawText("Digite seu nome:", (LARGURA_JANELA - MeasureText("Digite seu nome:", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, WHITE);
             DrawText(nomeDigitado, (LARGURA_JANELA - MeasureText(nomeDigitado, FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, GOLD);
             DrawText("Enter para confirmar", (LARGURA_JANELA - MeasureText("Enter para confirmar", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, GRAY);
+            break;
+        case RANKING:
+            DrawText("Ranking", (LARGURA_JANELA - MeasureText("Ranking", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 8, FONTE_MENSAGEM, GOLD);
+
+            // posicoes vazias (tempo == TEMPO_VAZIO) nao sao desenhadas
+            for (int i = 0; i < MAX_PLACAR; i++)
+            {
+                if (placar[i].tempo != TEMPO_VAZIO)
+                {
+                    // cada linha desce 30px; tres colunas com x fixo para alinhar
+                    int y = ALTURA_JANELA / 4 + i * (FONTE_FASE + 10);
+
+                    DrawText(TextFormat("%d.", i + 1), 5 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
+                    DrawText(placar[i].nome, 8 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
+                    DrawText(TextFormat("%.2f", placar[i].tempo), 21 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
+                }
+            }
+
+            if (placar[0].tempo == TEMPO_VAZIO)
+            {
+                DrawText("Nenhum recorde ainda", (LARGURA_JANELA - MeasureText("Nenhum recorde ainda", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, WHITE);
+            }
+
+            DrawText("Enter para voltar ao menu", (LARGURA_JANELA - MeasureText("Enter para voltar ao menu", FONTE_FASE)) / 2, ALTURA_JANELA - 4 * FONTE_FASE, FONTE_FASE, GRAY);
             break;
         }
 
