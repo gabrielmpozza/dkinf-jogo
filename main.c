@@ -11,6 +11,7 @@
 #include <raylib.h>
 #include "jogador.h"
 #include "inimigo.h"
+#include "placar.h"
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
@@ -47,6 +48,12 @@ int main()
     int opcaoMenu = 0;
     int opcaoPausa = 0;
     bool sair = false;
+    TIPO_PLACAR placar[MAX_PLACAR];
+    char nomeDigitado[20] = "";
+    int tamanhoNome = 0;
+    int tecla = 0;
+
+    carregarPlacar(placar);
 
     if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
@@ -182,8 +189,50 @@ int main()
         case FIM:
             if (IsKeyPressed(KEY_ENTER))
             {
+                if (jogador.vivo)
+                {
+                    if (posicaoNoPlacar(placar, jogador.tempo) != -1)
+                    {
+                        nomeDigitado[0] = '\0';
+                        tamanhoNome = 0;
+                        estado = DIGITAR_NOME;
+                    }
+                    else
+                    {
+                        estado = MENU;
+                    }
+                }
+                else
+                {
+                    estado = MENU;
+                }
+            }
+            break;
+        case DIGITAR_NOME:
+
+            tecla = GetCharPressed();
+
+            if (tecla != 0 && tamanhoNome < 19)
+            {
+                nomeDigitado[tamanhoNome] = tecla;
+                tamanhoNome++;
+                nomeDigitado[tamanhoNome] = '\0';
+            }
+
+            if (IsKeyPressed(KEY_BACKSPACE) && tamanhoNome > 0)
+            {
+                tamanhoNome--;
+                nomeDigitado[tamanhoNome] = '\0';
+            }
+
+            if (IsKeyPressed(KEY_ENTER) && tamanhoNome > 0)
+            {
+                int posicao = posicaoNoPlacar(placar, jogador.tempo);
+                inserirNoPlacar(placar, posicao, nomeDigitado, jogador.tempo);
+                salvarPlacar(placar);
                 estado = MENU;
             }
+
             break;
         }
 
@@ -244,6 +293,12 @@ int main()
                      (LARGURA_JANELA - MeasureText("Enter para voltar ao menu", FONTE_FASE)) / 2,
                      ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, GRAY);
 
+            break;
+        case DIGITAR_NOME:
+            DrawText("Novo recorde!", (LARGURA_JANELA - MeasureText("Novo recorde!", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
+            DrawText("Digite seu nome:", (LARGURA_JANELA - MeasureText("Digite seu nome:", FONTE_FASE)) / 2, ALTURA_JANELA / 2, FONTE_FASE, WHITE);
+            DrawText(nomeDigitado, (LARGURA_JANELA - MeasureText(nomeDigitado, FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 2 * FONTE_FASE, FONTE_FASE, GOLD);
+            DrawText("Enter para confirmar", (LARGURA_JANELA - MeasureText("Enter para confirmar", FONTE_FASE)) / 2, ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, GRAY);
             break;
         }
 
