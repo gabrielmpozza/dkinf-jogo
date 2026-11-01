@@ -15,10 +15,8 @@
 
 // fonte do "fase 1": menor que o tile, para caber na linha 0 do mapa
 #define FONTE_FASE (TAMANHO_TILE - 5)
-// fonte da mensagem de Venceu: maior, para destacar no centro da tela
+// fonte dos titulos (menu, pausa, fim, recorde, ranking): maior, para destacar
 #define FONTE_MENSAGEM (TAMANHO_TILE * 2)
-// espaco entre o texto da mensagem e a borda do quadro branco
-#define MARGEM_MENSAGEM (TAMANHO_TILE / 2)
 
 typedef enum
 {
@@ -30,14 +28,13 @@ typedef enum
     RANKING
 } Estado;
 
-bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa);
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa);
 void navegarMenu(int *opcao, int quantidadeOpcoes);
 
 int main()
 {
     char mapa[LINHAS][COLUNAS] = {0};
     Jogador jogador;
-    bool faseConcluida = false; // ao chegar na porta, trava o movimento
     Inimigo inimigos[MAX_INIMIGOS];
     int quantidadeInimigos;
     float acumuladorInimigos = 0.0;
@@ -55,7 +52,7 @@ int main()
 
     carregarPlacar(placar);
 
-    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+    if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
         return EXIT_FAILURE;
     }
@@ -90,7 +87,7 @@ int main()
                 {
                     fase = 1;
                     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                    if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                     {
                         CloseWindow();
                         return EXIT_FAILURE;
@@ -115,58 +112,52 @@ int main()
                 opcaoPausa = 0;
                 break;
             }
-            // toda a atualizacao para depois da vitoria: nada mais se move
-            if (!faseConcluida)
+
+            // acumulador: soma o tempo real de cada quadro e move os inimigos
+            // a cada (1 / VELOCIDADE_INIMIGO) segundos, independente do FPS
+            acumuladorInimigos += GetFrameTime();
+
+            if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
             {
-                // acumulador: soma o tempo real de cada quadro e move os inimigos
-                // a cada (1 / VELOCIDADE_INIMIGO) segundos, independente do FPS
-                acumuladorInimigos += GetFrameTime();
+                moverInimigos(mapa, inimigos, quantidadeInimigos);
+                acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
+            }
 
-                if (acumuladorInimigos >= (1.0 / VELOCIDADE_INIMIGO))
-                {
-                    moverInimigos(mapa, inimigos, quantidadeInimigos);
-                    acumuladorInimigos -= 1.0 / VELOCIDADE_INIMIGO;
-                }
+            // colisao verificada duas vezes: depois dos inimigos e depois do jogador;
+            // com uma so, eles poderiam trocar de lugar sem nunca estar na mesma casa
+            // morrer leva para a tela de game over (estado FIM)
+            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            {
+                jogador.vivo = false;
+                estado = FIM;
+                break;
+            }
 
-                // colisao verificada duas vezes: depois dos inimigos e depois do jogador;
-                // com uma so, eles poderiam trocar de lugar sem nunca estar na mesma casa
-                // morrer eh game over: volta para a fase 1 com o tempo zerado
-                if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
+            jogador.tempo += GetFrameTime();
+            moverJogador(&jogador, mapa);
+
+            if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
+            {
+                jogador.vivo = false;
+                estado = FIM;
+                break;
+            }
+
+            // porta: carrega o proximo mapa; se nao existir, acabaram as fases e eh vitoria
+            // o tempo eh guardado e devolvido para continuar contando entre as fases
+            if (chegouNaSaida(jogador, mapa))
+            {
+                float tempoAtual = jogador.tempo;
+
+                fase++;
+                snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
+                if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
                 {
-                    jogador.vivo = false;
                     estado = FIM;
-                    break;
+                    fase--;
                 }
-
-                // a cada quadro: primeiro atualiza (teclado, movimento), depois desenha
-                if (!faseConcluida)
-                {
-                    jogador.tempo += GetFrameTime();
-                    moverJogador(&jogador, mapa);
-                }
-
-                if (colidiuComInimigo(jogador.posicao, inimigos, quantidadeInimigos))
-                {
-                    jogador.vivo = false;
-                    estado = FIM;
-                    break;
-                }
-
-                // porta: carrega o proximo mapa; se nao existir, acabaram as fases e eh vitoria
-                // o tempo eh guardado e devolvido para continuar contando entre as fases
-                if (!faseConcluida && chegouNaSaida(jogador, mapa))
-                {
-                    float tempoAtual = jogador.tempo;
-
-                    fase++;
-                    snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                    if (!reiniciarJogo(mapa, &jogador, &faseConcluida, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
-                    {
-                        estado = FIM;
-                        fase--;
-                    }
-                    jogador.tempo = tempoAtual;
-                }
+                jogador.tempo = tempoAtual;
             }
             break;
         case PAUSA:
@@ -268,16 +259,6 @@ int main()
             DrawText(TextFormat("Fase %d", fase), 5, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
             DrawText(TextFormat("Tempo: %.2f", jogador.tempo), LARGURA_JANELA / 2, (TAMANHO_TILE - FONTE_FASE) / 2, FONTE_FASE, WHITE);
 
-            if (faseConcluida)
-            {
-                // centraliza: posicao = (espaco da janela - tamanho do texto) / 2
-                // o quadro branco fica uma margem maior que o texto em cada lado
-                int largura = MeasureText("Venceu", FONTE_MENSAGEM);
-                int x = (LARGURA_JANELA - largura) / 2;
-                int y = (ALTURA_JANELA - FONTE_MENSAGEM) / 2;
-                DrawRectangle(x - MARGEM_MENSAGEM, y - MARGEM_MENSAGEM, largura + 2 * MARGEM_MENSAGEM, FONTE_MENSAGEM + 2 * MARGEM_MENSAGEM, WHITE);
-                DrawText("Venceu", x, y, FONTE_MENSAGEM, GOLD);
-            }
             break;
         case PAUSA:
             DrawText("Pausado", (LARGURA_JANELA - MeasureText("Pausado", FONTE_MENSAGEM)) / 2, ALTURA_JANELA / 4, FONTE_MENSAGEM, GOLD);
@@ -345,8 +326,8 @@ int main()
 }
 
 // deixa o jogo no estado inicial da fase indicada: recarrega o mapa e os inimigos,
-// zera o tempo e o acumulador; serve para comecar o jogo e para reiniciar ao morrer
-bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcluida, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa)
+// zera o tempo e o acumulador; usada no novo jogo e na troca de fase
+bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, Inimigo inimigos[MAX_INIMIGOS], int *quantidadeInimigos, float *acumuladorInimigos, const char *nomeMapa)
 {
     if (!carregarMapa(mapa, nomeMapa, &jogador->posicao))
     {
@@ -357,7 +338,6 @@ bool reiniciarJogo(char mapa[LINHAS][COLUNAS], Jogador *jogador, bool *faseConcl
 
     jogador->tempo = 0.0;
     jogador->vivo = true;
-    *faseConcluida = false;
     *acumuladorInimigos = 0.0;
 
     return true;
