@@ -299,8 +299,8 @@ int main()
                      (LARGURA_JANELA - MeasureText(TextFormat("Tempo: %.2f", jogador.tempo), FONTE_FASE)) / 2,
                      ALTURA_JANELA / 2, FONTE_FASE, WHITE);
 
-            DrawText("Enter para voltar ao menu",
-                     (LARGURA_JANELA - MeasureText("Enter para voltar ao menu", FONTE_FASE)) / 2,
+            DrawText("Enter para continuar",
+                     (LARGURA_JANELA - MeasureText("Enter para continuar", FONTE_FASE)) / 2,
                      ALTURA_JANELA / 2 + 4 * FONTE_FASE, FONTE_FASE, GRAY);
 
             break;
