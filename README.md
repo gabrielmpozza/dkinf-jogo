@@ -2,6 +2,7 @@
 - Semana 1: leitura do mapa do arquivo e desenho na janela
 - Semana 2: módulos (mapa, jogador), movimento, escadas e porta de saída
 - Semana 3: inimigos, colisão, reinício, cronômetro e várias fases
+- Semana 4: menu inicial, pausa (TAB), telas de vitória e game over, placar top 10 salvo em `placar.bin` e tela de ranking
 
 ## Decisões
 - O H também conta como chão: no topo da escada, o D fica em cima de um H,
@@ -13,3 +14,7 @@
   Para sair, use o "Sair" do menu ou o X da janela.
 - O jogador tem uma vida: ao morrer, vai para a tela de game over e volta ao menu.
   Só a vitória (terminar todas as fases) concorre ao ranking, pelo tempo total.
+- Pausa no TAB: o Esc está desativado para não fechar o jogo sem querer
+- Ranking ordenado por tempo total (menor é melhor); só entram vitórias
+- Nome no ranking: até 19 letras, não aceita nome vazio
+- `placar.bin` não vai para o repositório: é gerado pelo jogo
