@@ -130,3 +130,17 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
         }
     }
 }
+
+bool mapaExiste(const char *nome)
+{
+    FILE *arquivo = fopen(nome, "r");
+
+    if (arquivo == NULL)
+    {
+        return false;
+    }
+
+    fclose(arquivo);
+
+    return true;
+}

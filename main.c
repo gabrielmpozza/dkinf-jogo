@@ -158,12 +158,22 @@ int main()
 
                 fase++;
                 snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
-                if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                if (mapaExiste(nomeMapa))
+                {
+                    // o mapa existe mas esta quebrado: eh o erro de quem fez o mapa, fecha o jogo
+                    if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
+                    {
+                        CloseWindow();
+                        return EXIT_FAILURE;
+                    }
+                }
+                else
                 {
                     // nao existe o proximo mapa: acabaram as fases, eh vitoria (vivo continua true)
                     estado = FIM;
                     fase--;
                 }
+
                 jogador.tempo = tempoAtual;
             }
             break;

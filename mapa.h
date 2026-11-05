@@ -29,5 +29,7 @@ typedef struct
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador);
 // desenha o mapa, um quadrado colorido por caractere
 void desenharMapa(char mapa[LINHAS][COLUNAS]);
+// retorna true se o arquivo de mapa existe (consegue abrir para leitura)
+bool mapaExiste(const char *nome);
 
 #endif
