@@ -7,7 +7,7 @@
  *   mapa: matriz LINHAS x COLUNAS que será preenchida
  *   nome: nome do arquivo de mapa (ex.: "mapa1.txt")
  *   inicioJogador: onde a função grava a posição do P encontrado no arquivo
- * Retorna false se o arquivo não puder ser aberto ou se não tiver P,
+ * Retorna false se o arquivo não puder ser aberto ou se não tiver exatamente um P,
  * true caso contrário.
  * O P é tirado da matriz (vira espaço): a matriz guarda só o que não se move.
  * Linhas curtas e linhas faltando são completadas com espaço (tile vazio).
@@ -27,7 +27,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
     // ler a linha inteira garante que cada fgets corresponda a uma linha do arquivo
     char linha[COLUNAS + 3];
     int contador = 0; // quantas linhas ja foram gravadas no mapa
-    bool achouJogador = false;
+    int quantidadeP = 0;
 
     // contador < LINHAS vem primeiro: se o mapa ja estiver cheio, nem le a proxima linha
     // isso impede gravar fora da matriz quando o arquivo tem linhas a mais
@@ -57,7 +57,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
                     mapa[contador][c] = ' ';
                     inicioJogador->linha = contador;
                     inicioJogador->coluna = c;
-                    achouJogador = true;
+                    quantidadeP++;
                 }
                 else
                 {
@@ -79,9 +79,14 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
 
     fclose(arquivo);
 
-    if (!achouJogador)
+    if (quantidadeP == 0)
     {
         printf("Erro: o %s nao tem posicao inicial do jogador (P)\n", nome);
+        return false;
+    }
+    else if (quantidadeP > 1)
+    {
+        printf("Erro: o %s tem %d posicoes iniciais do jogador (P), mas deve ter so uma\n", nome, quantidadeP);
         return false;
     }
 
