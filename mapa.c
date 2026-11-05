@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <raylib.h>
+#include <string.h>
 #include "mapa.h"
 
 /*
@@ -68,6 +69,17 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
                     }
                     mapa[contador][c] = linha[c];
                 }
+            }
+        }
+
+        // linha maior que o buffer: o resto dela ficou no arquivo;
+        // descarta ate o '\n' para nao virar uma linha falsa do mapa
+        if (linha[strlen(linha) - 1] != '\n')
+        {
+            int ch = fgetc(arquivo);
+            while (ch != '\n' && ch != EOF)
+            {
+                ch = fgetc(arquivo);
             }
         }
         contador++;
