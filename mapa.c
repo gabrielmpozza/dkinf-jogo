@@ -11,6 +11,7 @@
  * Retorna false se o arquivo não puder ser aberto ou se não tiver exatamente um P,
  * ou se nao tiver nenhum F; true caso contrário.
  * O P é tirado da matriz (vira espaço): a matriz guarda só o que não se move.
+ * Caracteres desconhecidos viram espaço, com aviso no terminal.
  * Linhas curtas e linhas faltando são completadas com espaço (tile vazio).
  */
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador)
@@ -63,11 +64,19 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
                 }
                 else
                 {
-                    if (linha[c] == 'F')
+                    if (linha[c] == 'Z' || linha[c] == 'H' || linha[c] == 'S' || linha[c] == 'D' || linha[c] == 'F' || linha[c] == 'E' || linha[c] == ' ')
                     {
-                        quantidadeF++;
+                        if (linha[c] == 'F')
+                        {
+                            quantidadeF++;
+                        }
+                        mapa[contador][c] = linha[c];
                     }
-                    mapa[contador][c] = linha[c];
+                    else
+                    {
+                        printf("Aviso: caractere invalido '%c' no %s (linha %d, coluna %d); tratado como vazio\n", linha[c], nome, contador + 1, c + 1);
+                        mapa[contador][c] = ' ';
+                    }
                 }
             }
         }
@@ -148,7 +157,7 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
                 break;
             case ' ':     // vazio: nao desenha, fica a cor do fundo
                 continue; // pula para a próxima coluna, sem chegar no DrawRectangle
-            default:      // caractere invalido no arquivo: cor chamativa para achar o erro
+            default:      // nao deveria acontecer (o carregarMapa ja troca invalidos); magenta para achar o erro
                 cor = MAGENTA;
                 break;
             }
