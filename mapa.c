@@ -13,6 +13,7 @@
  * O P é tirado da matriz (vira espaço): a matriz guarda só o que não se move.
  * Caracteres desconhecidos viram espaço, com aviso no terminal.
  * Linhas curtas e linhas faltando são completadas com espaço (tile vazio).
+ * Linhas maiores que 30 colunas são cortadas, sem deslocar as de baixo.
  */
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador)
 {
@@ -29,6 +30,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
     // ler a linha inteira garante que cada fgets corresponda a uma linha do arquivo
     char linha[COLUNAS + 3];
     int contador = 0; // quantas linhas ja foram gravadas no mapa
+    // o mapa precisa de exatamente um P e pelo menos um F; conferido no final
     int quantidadeP = 0;
     int quantidadeF = 0;
 
@@ -64,6 +66,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
                 }
                 else
                 {
+                    // so passam os caracteres do enunciado; o E fica, porque o carregarInimigos ainda vai procura-lo
                     if (linha[c] == 'Z' || linha[c] == 'H' || linha[c] == 'S' || linha[c] == 'D' || linha[c] == 'F' || linha[c] == 'E' || linha[c] == ' ')
                     {
                         if (linha[c] == 'F')
@@ -83,6 +86,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
 
         // linha maior que o buffer: o resto dela ficou no arquivo;
         // descarta ate o '\n' para nao virar uma linha falsa do mapa
+        // strlen > 0: protege contra linha que comeca com '\0', que faria ler linha[-1]
         if (strlen(linha) > 0 && linha[strlen(linha) - 1] != '\n')
         {
             int ch = fgetc(arquivo);
@@ -167,6 +171,7 @@ void desenharMapa(char mapa[LINHAS][COLUNAS])
     }
 }
 
+// so testa se o arquivo abre, sem ler nada; usada para saber se acabaram as fases
 bool mapaExiste(const char *nome)
 {
     FILE *arquivo = fopen(nome, "r");

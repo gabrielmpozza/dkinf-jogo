@@ -28,7 +28,7 @@
 // tamanho do nome do arquivo de mapa ("mapa1.txt"), contando o '\0'
 #define TAMANHO_NOME_MAPA 20
 
-// layout do ranking: espaco entre linhas e x de cada coluna, medido em tiles
+// layout do ranking: espaco entre as linhas e x de cada coluna (colunas medidas em tiles)
 #define ESPACO_LINHA_RANKING (FONTE_FASE + 10)
 #define COLUNA_POSICAO (5 * TAMANHO_TILE)
 #define COLUNA_NOME (8 * TAMANHO_TILE)

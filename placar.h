@@ -24,7 +24,7 @@ typedef struct tipo_placar
 void carregarPlacar(TIPO_PLACAR placar[MAX_PLACAR]);
 // grava o vetor inteiro no placar.bin
 void salvarPlacar(TIPO_PLACAR placar[MAX_PLACAR]);
-// retorna a posicao (0 a 9) onde o tempo entraria, ou -1 se nao entra no top 10
+// retorna a posicao (0 a MAX_PLACAR - 1) onde o tempo entraria, ou -1 se nao entra no top 10
 int posicaoNoPlacar(TIPO_PLACAR placar[MAX_PLACAR], double tempoNovo);
 // insere nome e tempo na posicao, empurrando os de baixo; o ultimo sai
 void inserirNoPlacar(TIPO_PLACAR placar[MAX_PLACAR], int posicao, const char *nome, double tempo);

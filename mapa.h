@@ -25,7 +25,7 @@ typedef struct
 } Posicao;
 
 // le o arquivo de mapa para a matriz e grava onde esta o P
-// retorna false se o arquivo nao abrir ou nao tiver P
+// retorna false se o arquivo nao abrir, nao tiver exatamente um P ou nao tiver F
 bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJogador);
 // desenha o mapa, um quadrado colorido por caractere
 void desenharMapa(char mapa[LINHAS][COLUNAS]);
