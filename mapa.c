@@ -83,7 +83,7 @@ bool carregarMapa(char mapa[LINHAS][COLUNAS], const char *nome, Posicao *inicioJ
 
         // linha maior que o buffer: o resto dela ficou no arquivo;
         // descarta ate o '\n' para nao virar uma linha falsa do mapa
-        if (linha[strlen(linha) - 1] != '\n')
+        if (strlen(linha) > 0 && linha[strlen(linha) - 1] != '\n')
         {
             int ch = fgetc(arquivo);
             while (ch != '\n' && ch != EOF)
