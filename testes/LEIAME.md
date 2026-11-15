@@ -1,6 +1,6 @@
 # Mapas de teste
 
-Cada arquivo é uma cópia do `mapa1.txt` com um defeito. Para rodar um teste
+Cada arquivo é uma cópia do mapa de exemplo (`mapa3.txt`) com um defeito.
 (PowerShell, na pasta do projeto):
 
 ```
