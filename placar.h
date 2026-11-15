@@ -8,10 +8,13 @@
 // o ranking guarda so os 10 melhores tempos
 #define MAX_PLACAR 10
 
+// tamanho do nome no placar, contando o '\0': cabem TAMANHO_NOME - 1 letras
+#define TAMANHO_NOME 20
+
 // registro do placar exatamente como no enunciado; gravado assim no placar.bin
 typedef struct tipo_placar
 {
-    char nome[20];
+    char nome[TAMANHO_NOME];
     int time;
     double tempo;
     double pontuacao;

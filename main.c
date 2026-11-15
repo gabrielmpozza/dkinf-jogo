@@ -18,6 +18,22 @@
 // fonte dos titulos (menu, pausa, fim, recorde, ranking): maior, para destacar
 #define FONTE_MENSAGEM (TAMANHO_TILE * 2)
 
+// quantidade de opcoes de cada menu (usada para a navegacao dar a volta)
+#define OPCOES_MENU 3
+#define OPCOES_PAUSA 3
+
+// quadros por segundo do jogo
+#define FPS 60
+
+// tamanho do nome do arquivo de mapa ("mapa1.txt"), contando o '\0'
+#define TAMANHO_NOME_MAPA 20
+
+// layout do ranking: espaco entre linhas e x de cada coluna, medido em tiles
+#define ESPACO_LINHA_RANKING (FONTE_FASE + 10)
+#define COLUNA_POSICAO (5 * TAMANHO_TILE)
+#define COLUNA_NOME (8 * TAMANHO_TILE)
+#define COLUNA_TEMPO (21 * TAMANHO_TILE)
+
 // telas do jogo (maquina de estado): cada uma tem sua atualizacao e seu desenho
 typedef enum
 {
@@ -40,7 +56,7 @@ int main()
     int quantidadeInimigos;
     float acumuladorInimigos = 0.0;
     int fase = 1;
-    char nomeMapa[20];
+    char nomeMapa[TAMANHO_NOME_MAPA];
     snprintf(nomeMapa, sizeof(nomeMapa), "mapa%d.txt", fase);
     Estado estado = MENU;
     // opcao destacada em cada menu (0 = primeira): cada menu guarda a sua
@@ -48,8 +64,8 @@ int main()
     int opcaoPausa = 0;
     bool sair = false;
     TIPO_PLACAR placar[MAX_PLACAR];
-    // nome digitado na tela de recorde: ate 19 letras + '\0'
-    char nomeDigitado[20] = "";
+    // nome digitado na tela de recorde: ate TAMANHO_NOME - 1 letras + '\0'
+    char nomeDigitado[TAMANHO_NOME] = "";
     int tamanhoNome = 0;
     int tecla = 0;
 
@@ -72,7 +88,7 @@ int main()
     }
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
-    SetTargetFPS(60);
+    SetTargetFPS(FPS);
     // ESC nao fecha o jogo: a pausa eh no tab
     SetExitKey(KEY_NULL);
 
@@ -84,7 +100,7 @@ int main()
         {
         case MENU:
 
-            navegarMenu(&opcaoMenu, 3);
+            navegarMenu(&opcaoMenu, OPCOES_MENU);
 
             if (IsKeyPressed(KEY_ENTER))
             {
@@ -179,7 +195,7 @@ int main()
             break;
         case PAUSA:
 
-            navegarMenu(&opcaoPausa, 3);
+            navegarMenu(&opcaoPausa, OPCOES_PAUSA);
 
             if (IsKeyPressed(KEY_ENTER))
             {
@@ -226,7 +242,7 @@ int main()
             // letra digitada neste quadro, ou o 0 se nenhuma; nao espera o jogador
             tecla = GetCharPressed();
 
-            if (tecla != 0 && tamanhoNome < 19)
+            if (tecla != 0 && tamanhoNome < TAMANHO_NOME - 1)
             {
                 nomeDigitado[tamanhoNome] = tecla;
                 tamanhoNome++;
@@ -320,12 +336,11 @@ int main()
             {
                 if (placar[i].tempo != TEMPO_VAZIO)
                 {
-                    // cada linha desce 30px; tres colunas com x fixo para alinhar
-                    int y = ALTURA_JANELA / 4 + i * (FONTE_FASE + 10);
+                    int y = ALTURA_JANELA / 4 + i * ESPACO_LINHA_RANKING;
 
-                    DrawText(TextFormat("%d.", i + 1), 5 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
-                    DrawText(placar[i].nome, 8 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
-                    DrawText(TextFormat("%.2f", placar[i].tempo), 21 * TAMANHO_TILE, y, FONTE_FASE, WHITE);
+                    DrawText(TextFormat("%d.", i + 1), COLUNA_POSICAO, y, FONTE_FASE, WHITE);
+                    DrawText(placar[i].nome, COLUNA_NOME, y, FONTE_FASE, WHITE);
+                    DrawText(TextFormat("%.2f", placar[i].tempo), COLUNA_TEMPO, y, FONTE_FASE, WHITE);
                 }
             }
 
