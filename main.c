@@ -71,20 +71,10 @@ int main()
 
     carregarPlacar(placar);
 
+    // confere o mapa1 antes de abrir a janela: se estiver quebrado, o jogo nem abre
     if (!reiniciarJogo(mapa, &jogador, inimigos, &quantidadeInimigos, &acumuladorInimigos, nomeMapa))
     {
         return EXIT_FAILURE;
-    }
-
-    // depuração: imprime a matriz no terminal para comparar com o arquivo
-    for (int l = 0; l < LINHAS; l++)
-    {
-        printf("%2d|", l);
-        for (int c = 0; c < COLUNAS; c++)
-        {
-            printf("%c", mapa[l][c]);
-        }
-        printf("\n");
     }
 
     InitWindow(LARGURA_JANELA, ALTURA_JANELA, "Donkey Kong");
