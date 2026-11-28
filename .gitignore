@@ -56,3 +56,5 @@ dkms.conf
 
 # Placar gerado pelo jogo
 placar.bin
+
+*.zip
