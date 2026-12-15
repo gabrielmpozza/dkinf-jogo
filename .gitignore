@@ -58,3 +58,4 @@ dkms.conf
 placar.bin
 
 *.zip
+.vscode/
