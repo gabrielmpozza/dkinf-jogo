@@ -1,61 +1,78 @@
+<p align="center"><img src="docs/icone.svg" width="360" alt="DKINF"/></p>
+
 # DKINF – Donkey Kong INF
 
-Trabalho Final de Algoritmos e Programação (2026/2), UFRGS.
-Autor: Gabriel Machado Pozza
+Jogo de plataforma no estilo Donkey Kong, escrito em **C** com a biblioteca **[Raylib](https://www.raylib.com/)**.
 
-Jogo estilo Donkey Kong em C com a biblioteca Raylib.
+Trabalho final da disciplina **Algoritmos e Programação** (INF01202), Engenharia de Computação, **UFRGS** – 2026/2.
+
+<p align="center"><img src="docs/gameplay.gif" width="600" alt="Gameplay"/></p>
+
+## Funcionalidades
+
+- Várias fases, cada uma carregada de um arquivo texto (`mapa1.txt`, `mapa2.txt`, ...)
+- Movimento com escadas, inimigos com colisão e porta de saída em cada fase
+- Cronômetro do tempo total da partida
+- Menu inicial, pausa, telas de vitória e de game over
+- Ranking com os 10 melhores tempos, salvo em arquivo binário (`placar.bin`)
+- Validação dos mapas: arquivos com erro são tratados sem travar o jogo, com uma pasta de testes cobrindo cada caso
+
+## Controles
+
+| Tecla | Ação |
+|---|---|
+| ← / → ou A / D | andar |
+| ↑ ou W (em cima de um S) | subir a escada |
+| ↓ ou S (em cima de um D) | descer a escada |
+| TAB | pausar |
+| ↑ / ↓ e Enter | navegar nos menus e confirmar |
+| Backspace | apagar letra do nome no ranking |
 
 ## Como compilar e rodar
 
-Sistema operacional: Windows, com MinGW (gcc) e Raylib instalados.
+Windows, com MinGW (gcc) e Raylib instalados:
 
 ```
 gcc main.c mapa.c jogador.c inimigo.c placar.c -o main.exe -Wall -Wextra -lraylib -lopengl32 -lgdi32 -lwinmm
 .\main.exe
 ```
 
-## Controles
+Os arquivos de mapa precisam estar na mesma pasta do executável.
 
-- ← / → ou A / D: andar
-- ↑ / W em cima de um S: subir a escada
-- ↓ / S em cima de um D: descer a escada
-- TAB: pausar
-- ↑ / ↓ e Enter: navegar nos menus
+## Estrutura do código
 
-## Progresso
-- Semana 1: leitura do mapa do arquivo e desenho na janela
-- Semana 2: módulos (mapa, jogador), movimento, escadas e porta de saída
-- Semana 3: inimigos, colisão, reinício, cronômetro e várias fases
-- Semana 4: menu inicial, pausa (TAB), telas de vitória e game over, placar top 10 salvo em `placar.bin` e tela de ranking
-- Semana 5: zero avisos com `-Wall -Wextra`, tratamento de mapas quebrados, pasta `testes/`, constantes no lugar de valores mágicos e 2 mapas definitivos
+| Módulo | Responsabilidade |
+|---|---|
+| `main.c` | laço do jogo, estados (menu, jogo, pausa, vitória, game over, ranking) e desenho das telas |
+| `mapa.c` / `mapa.h` | leitura e validação dos arquivos de mapa, desenho do cenário |
+| `jogador.c` / `jogador.h` | movimento do jogador, escadas e chegada à saída |
+| `inimigo.c` / `inimigo.h` | movimento dos inimigos e colisão com o jogador |
+| `placar.c` / `placar.h` | leitura e gravação do ranking em arquivo binário |
 
-## Decisões
+## Formato dos mapas
 
-### Jogo
-- O H também conta como chão: no topo da escada, o D fica em cima de um H,
-  e sem isso a escada só funcionaria num sentido.
-- O jogador tem uma vida, como no Donkey Kong original ao perder a última vida:
-  ao morrer, vai para a tela de game over e depois volta ao menu.
-- O tempo é o total do jogo: continua ao passar de fase e zera a cada novo jogo.
-- A pausa é no TAB. O Esc está desativado, para o jogador não fechar o jogo por engano;
-  para sair, use o "Sair" do menu ou o X da janela.
-- Ranking: só vitórias (terminar todas as fases) entram, ordenadas pelo tempo total
-  (menor é melhor). Guarda os 10 melhores.
-- Nome no ranking: até 19 letras; não aceita nome vazio.
-- O `placar.bin` não vai para o repositório: ele é gerado pelo jogo.
+Cada mapa é um arquivo texto de 30 × 30 caracteres:
 
-### Fases
-- As fases são `mapa1.txt`, `mapa2.txt`, `mapa3.txt`... O jogo carrega a próxima ao chegar na porta,
-  e a vitória acontece quando o próximo arquivo não existe.
-- `mapa1.txt` e `mapa2.txt` são os mapas próprios; o `mapa3.txt` é o mapa de exemplo do enunciado.
+| Caractere | Significado |
+|---|---|
+| `P` | posição inicial do jogador (exatamente um) |
+| `E` | inimigo |
+| `Z` | plataforma |
+| `H` | escada |
+| `S` | pé da escada (ponto para subir) |
+| `D` | topo da escada (ponto para descer) |
+| `F` | saída da fase (pelo menos uma) |
 
-### Mapas quebrados
-- Mapa sem P, com mais de um P ou sem F: é erro de quem fez o mapa. O jogo mostra
-  a mensagem no terminal e fecha, mesmo no meio da partida (não conta como vitória).
-- Caractere desconhecido (ou TAB): vira espaço, com aviso no terminal dizendo linha e coluna.
-- Linhas curtas ou arquivo com menos de 30 linhas: o que falta vira espaço.
-- Linhas com mais de 30 colunas: o excesso é ignorado, sem deslocar as linhas de baixo.
-- Linhas a mais depois da 30ª: são ignoradas.
-- Arquivos com fim de linha do Windows (`\r\n`) e do Linux (`\n`) funcionam igual.
-- Mais inimigos que `MAX_INIMIGOS` (20): os excedentes são ignorados, com aviso no terminal.
-- Cada um desses casos tem um mapa em `testes/`, e o `testes/LEIAME.md` explica como rodar.
+O jogo avança para o próximo `mapaN.txt` ao chegar na saída. A vitória acontece quando o próximo arquivo não existe.
+
+## Decisões de projeto
+
+- O `H` também conta como chão. No topo da escada o `D` fica sobre um `H`, e sem isso a escada só funcionaria num sentido.
+- O jogador tem uma vida: ao morrer, vai para a tela de game over e depois volta ao menu.
+- O Esc fica desativado para o jogo não fechar por engano. Para sair, use o "Sair" do menu ou o X da janela.
+- Só vitórias entram no ranking, ordenadas pelo menor tempo total.
+- Mapas com erro: sem `P`, com mais de um `P` ou sem `F`, o jogo mostra a mensagem no terminal e fecha. Caracteres desconhecidos viram espaço com aviso. Linhas curtas são completadas e linhas longas são cortadas. Fins de linha do Windows e do Linux funcionam igual.
+
+## Relatório
+
+O relatório completo do trabalho está em [`Relatorio_DKINF_GabrielMachadoPozza.pdf`](Relatorio_DKINF_GabrielMachadoPozza.pdf).
